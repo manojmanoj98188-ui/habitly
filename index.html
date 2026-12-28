@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#222222">
+  <title>Habitly</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#6366f1">
+</head>
+<body>
+
+<main class="app">
+
+  <header class="header">
+    <div>
+      <h1>HABITLY.</h1>
+      <p>BUILD YOUR BEST SELF</p>
+    </div>
+    <button id="settingsButton">⚙ Settings</button>
+  </header>
+
+  <!-- SETTINGS -->
+  <section id="settingsPanel" class="card settings-panel" hidden>
+    <div class="panel-heading">
+      <h2>Settings</h2>
+      <button id="closeSettings">✕</button>
+      <hr>
+
+      <h3>Recently Deleted</h3>
+
+      <div id="recentlyDeleted">
+        <p>No deleted habits.</p>
+      </div>
+    </div>
+
+    <h3>Customize Theme</h3>
+
+    <div class="theme-options">
+      <button class="theme-btn" data-color="#222222" style="--swatch:#222222"></button>
+      <button class="theme-btn" data-color="#31966a" style="--swatch:#31966a"></button>
+      <button class="theme-btn" data-color="#3978c5" style="--swatch:#3978c5"></button>
+      <button class="theme-btn" data-color="#9561c9" style="--swatch:#9561c9"></button>
+      <button class="theme-btn" data-color="#d47b45" style="--swatch:#d47b45"></button>
+      <button class="theme-btn" data-color="#d14d70" style="--swatch:#d14d70"></button>
+      <input type="color" id="customColor" value="#222222">
+    </div>
+
+    <h3>Appearance</h3>
+
+    <div class="mode-options">
+      <button id="lightMode">☀ Light</button>
+      <button id="darkMode">☾ Dark</button>
+    </div>
+  </section>
+
+  <!-- MONTH -->
+  <section class="card month-card">
+    <label for="monthPicker">SELECT MONTH</label>
+    <input type="month" id="monthPicker">
+  </section>
+
+  <!-- CALENDAR -->
+  <section class="card tracker">
+    <div class="tracker-heading">
+      <h2>My Habits</h2>
+      <span id="monthName"></span>
+    </div>
+
+    <p class="scroll-hint">
+      ← Swipe to see all dates →
+    </p>
+
+    <div class="calendar-scroll">
+      <table id="calendar"></table>
+    </div>
+  </section>
+
+  <!-- ADD HABIT -->
+  <section class="card add-card">
+    <h2>Add New Habit</h2>
+    <div class="add-controls">
+      <input id="habitInput" type="text"
+        placeholder="Enter habit name" maxlength="35">
+      <button id="addButton">+</button>
+    </div>
+  </section>
+
+  <!-- PROGRESS BELOW CALENDAR -->
+  <section class="card progress-card">
+    <div class="progress-heading">
+      <div>
+        <h2>Monthly Progress</h2>
+        <p id="graphMonth"></p>
+      </div>
+      <strong id="percentage">0%</strong>
+    </div>
+
+    <div class="progress-track">
+      <div id="progressFill"></div>
+    </div>
+
+    <p id="progressDetails">0 completed</p>
+
+    <h3 class="graph-title">Daily Activity</h3>
+
+    <div class="graph-scroll">
+      <div id="dailyGraph" class="daily-graph"></div>
+    </div>
+
+    <p class="graph-legend">
+      Daily completion percentage
+    </p>
+  </section>
+
+  <footer>SMALL STEPS. BIG CHANGES.</footer>
+
+</main>
+
+<script src="app.js"></script>
+<script>
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js")
+            .then(() => console.log("Habitly is ready!"))
+            .catch(error => console.log("Service Worker error:", error));
+    });
+}
+</script>
+</body>
+</html>
+ 
